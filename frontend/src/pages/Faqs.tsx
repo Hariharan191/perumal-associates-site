@@ -13,7 +13,7 @@ export default function Faqs() {
     <>
       <Seo title="Frequently Asked Questions" description="Answers on home loans, mortgage loans, personal and business loans, eligibility, documents, EMI and repayment." path="/faqs" jsonLd={[breadcrumbSchema(crumbs), faqSchema(faqCategories.flatMap((c) => c.items))]} />
       <PageHero crumbs={crumbs} kicker="FAQs" title="Frequently asked questions." intro="Quick answers to the questions borrowers ask us most. Can’t find yours? Call or WhatsApp us." />
-      <div className="container-x grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+      <div className="container-x grid grid-cols-1 gap-12 py-14 lg:grid-cols-12 lg:py-20">
         <nav aria-label="FAQ categories" className="lg:col-span-3">
           <ul className="sticky top-28 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
             {faqCategories.map((c) => (

@@ -74,7 +74,7 @@ export function StackedBarChart({ data, series, title }: { data: BarDatum[]; ser
           </span>
         ))}
       </figcaption>
-      <table className="sr-only">
+      <table className="sr-only block">
         <caption>{title}</caption>
         <thead>
           <tr><th>Period</th>{series.map((s) => <th key={s.label}>{s.label}</th>)}</tr>

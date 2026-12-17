@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import { calculators } from './calculators/registry'
 import { articles } from './data/articles'
 import { loans } from './data/loans'
+import { LanguageProvider } from './i18n/LanguageProvider'
 import { MainLayout } from './layouts/MainLayout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -34,25 +35,27 @@ const page = (el: ReactNode) => <Suspense fallback={<PageFallback />}>{el}</Susp
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={page(<About />)} />
-        <Route path="services" element={page(<Services />)} />
-        <Route path="partners" element={page(<Partners />)} />
-        <Route path="loans" element={page(<Loans />)} />
-        <Route path="loans/:slug" element={page(<LoanDetail />)} />
-        <Route path="tools" element={page(<Tools />)} />
-        <Route path="tools/:slug" element={page(<ToolDetail />)} />
-        <Route path="resources" element={page(<Resources />)} />
-        <Route path="resources/:slug" element={page(<ArticlePage />)} />
-        <Route path="faqs" element={page(<Faqs />)} />
-        <Route path="contact" element={page(<Contact />)} />
-        <Route path="disclaimer" element={page(<DisclaimerPage />)} />
-        <Route path="privacy-policy" element={page(<PrivacyPage />)} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <LanguageProvider>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={page(<About />)} />
+          <Route path="services" element={page(<Services />)} />
+          <Route path="partners" element={page(<Partners />)} />
+          <Route path="loans" element={page(<Loans />)} />
+          <Route path="loans/:slug" element={page(<LoanDetail />)} />
+          <Route path="tools" element={page(<Tools />)} />
+          <Route path="tools/:slug" element={page(<ToolDetail />)} />
+          <Route path="resources" element={page(<Resources />)} />
+          <Route path="resources/:slug" element={page(<ArticlePage />)} />
+          <Route path="faqs" element={page(<Faqs />)} />
+          <Route path="contact" element={page(<Contact />)} />
+          <Route path="disclaimer" element={page(<DisclaimerPage />)} />
+          <Route path="privacy-policy" element={page(<PrivacyPage />)} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </LanguageProvider>
   )
 }
 

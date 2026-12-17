@@ -30,7 +30,7 @@ export function PageHero({ kicker, title, intro, crumbs, children }: { kicker?: 
             ))}
           </ol>
         </nav>
-        <m.div initial={{ y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="mt-6 max-w-3xl">
+        <m.div data-reveal-item="" initial={{ y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="mt-6 max-w-3xl">
           {kicker && <p className="kicker text-gold-400">{kicker}</p>}
           <h1 className="mt-3 text-4xl text-white sm:text-5xl">{title}</h1>
           {intro && <p className="mt-5 text-lg text-white/75">{intro}</p>}

@@ -27,6 +27,45 @@ export function MainLayout() {
   }, [location.pathname, location.hash, reduce])
 
   useEffect(() => {
+    if (reduce || !('IntersectionObserver' in window)) return
+
+    const main = document.getElementById('main')
+    if (!main) return
+
+    const targets = new Map<HTMLElement, number>()
+    main.querySelectorAll<HTMLElement>('.container-x').forEach((container) => {
+      Array.from(container.children).forEach((child, index) => {
+        if (child instanceof HTMLElement && !child.hasAttribute('data-reveal-item')) {
+          targets.set(child, Math.min(index, 3) * 70)
+        }
+      })
+    })
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) return
+        observer.unobserve(entry.target)
+        const animation = entry.target.animate(
+          [
+            { opacity: 0, translate: '0 18px' },
+            { opacity: 1, translate: '0 0' },
+          ],
+          {
+            duration: 600,
+            delay: targets.get(entry.target) ?? 0,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'both',
+          },
+        )
+        animation.onfinish = () => animation.cancel()
+      })
+    }, { rootMargin: '0px 0px -48px 0px' })
+
+    targets.forEach((_, target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [location.pathname, reduce])
+
+  useEffect(() => {
     trackPageView(location.pathname + location.search, document.title)
   }, [location.pathname, location.search])
 

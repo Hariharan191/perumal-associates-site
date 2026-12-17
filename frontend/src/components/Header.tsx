@@ -7,42 +7,45 @@ import { calculators } from '../calculators/registry'
 import { business } from '../config/site'
 import { ARTICLE_CATEGORIES } from '../data/articles'
 import { loans } from '../data/loans'
+import { useLanguage } from '../i18n/LanguageProvider'
+import { languages, type MessageKeyType } from '../i18n/messages'
 import { LoanIcon } from './Icon'
 
 interface SubLink {
   label: string
+  labelKey?: MessageKeyType
   to: string
 }
 
 interface NavItem {
-  label: string
+  label: MessageKeyType
   to: string
   menu?: 'about' | 'loans' | 'tools' | 'resources'
 }
 
 const NAV: NavItem[] = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about', menu: 'about' },
-  { label: 'Our Services', to: '/services' },
-  { label: 'Loan Products', to: '/loans', menu: 'loans' },
-  { label: 'Financial Tools', to: '/tools', menu: 'tools' },
-  { label: 'Resources', to: '/resources', menu: 'resources' },
-  { label: 'FAQs', to: '/faqs' },
-  { label: 'Contact Us', to: '/contact' },
+  { label: 'nav.home', to: '/' },
+  { label: 'nav.about', to: '/about', menu: 'about' },
+  { label: 'nav.services', to: '/services' },
+  { label: 'nav.loans', to: '/loans', menu: 'loans' },
+  { label: 'nav.tools', to: '/tools', menu: 'tools' },
+  { label: 'nav.resources', to: '/resources', menu: 'resources' },
+  { label: 'nav.faqs', to: '/faqs' },
+  { label: 'nav.contact', to: '/contact' },
 ]
 
 const ABOUT_LINKS: SubLink[] = [
-  { label: 'Our story', to: '/about' },
-  { label: 'Mission & vision', to: '/about#mission' },
-  { label: 'Why choose us', to: '/about#why-choose-us' },
-  { label: 'Our approach', to: '/about#approach' },
-  { label: 'Our lender partners', to: '/partners' },
+  { label: '', labelKey: 'nav.story', to: '/about' },
+  { label: '', labelKey: 'nav.mission', to: '/about#mission' },
+  { label: '', labelKey: 'nav.why', to: '/about#why-choose-us' },
+  { label: '', labelKey: 'nav.approach', to: '/about#approach' },
+  { label: '', labelKey: 'nav.partners', to: '/partners' },
 ]
 
 const RESOURCE_LINKS: SubLink[] = [
-  { label: 'All articles', to: '/resources' },
+  { label: '', labelKey: 'nav.allArticles', to: '/resources' },
   ...ARTICLE_CATEGORIES.map((c) => ({ label: c, to: `/resources?category=${encodeURIComponent(c)}` })),
-  { label: 'Frequently asked questions', to: '/faqs' },
+  { label: '', labelKey: 'nav.faqLink', to: '/faqs' },
 ]
 
 function subLinks(menu: NavItem['menu']): SubLink[] {
@@ -50,9 +53,9 @@ function subLinks(menu: NavItem['menu']): SubLink[] {
     case 'about':
       return ABOUT_LINKS
     case 'loans':
-      return [{ label: 'All loan products', to: '/loans' }, ...loans.map((l) => ({ label: l.name, to: `/loans/${l.slug}` }))]
+      return [{ label: '', labelKey: 'nav.allLoans', to: '/loans' }, ...loans.map((l) => ({ label: l.name, to: `/loans/${l.slug}` }))]
     case 'tools':
-      return [{ label: 'All calculators', to: '/tools' }, ...calculators.map((c) => ({ label: c.name, to: `/tools/${c.slug}` }))]
+      return [{ label: '', labelKey: 'nav.allCalculators', to: '/tools' }, ...calculators.map((c) => ({ label: c.name, to: `/tools/${c.slug}` }))]
     case 'resources':
       return RESOURCE_LINKS
     default:
@@ -61,14 +64,15 @@ function subLinks(menu: NavItem['menu']): SubLink[] {
 }
 
 export function Brand({ light = false }: { light?: boolean }) {
+  const { t } = useLanguage()
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label={`${business.name} – home`}>
+    <Link to="/" className="flex items-center gap-3" aria-label={t('brand.home', { business: business.name })}>
       <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-navy-900/10">
         <img src={logo} alt="" width={40} height={46} className="h-full w-auto object-contain" />
       </span>
       <span className="leading-tight">
         <span className={`block font-display text-lg font-semibold ${light ? 'text-white' : 'text-navy-900'}`}>{business.name}</span>
-        <span className={`block text-[11px] font-medium tracking-[0.14em] uppercase ${light ? 'text-gold-400' : 'text-gold-600'}`}>{business.tagline}</span>
+        <span className={`block text-[11px] font-medium tracking-[0.14em] uppercase ${light ? 'text-gold-400' : 'text-gold-600'}`}>{t('brand.tagline')}</span>
       </span>
     </Link>
   )
@@ -79,6 +83,7 @@ export function Header() {
   const [openMenu, setOpenMenu] = useState<NavItem['menu'] | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const { t } = useLanguage()
   const closeTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
@@ -121,14 +126,14 @@ export function Header() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">
-        Skip to content
+        {t('header.skip')}
       </a>
       {/* Top bar */}
       <div className="hidden bg-navy-950 text-xs text-white/70 md:block">
         <div className="container-x flex h-9 items-center justify-between">
-          <span>Authorised DSA for {business.dsaOf}</span>
+          <span>{t('header.authorised', { bank: business.dsaOf })}</span>
           <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />Mon – Sat, 9:30 AM – 7:00 PM</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />{t('header.hours')}</span>
             <a href={`mailto:${business.email}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />{business.email}</a>
             <a href={`tel:${business.phones[0].tel}`} className="inline-flex items-center gap-1.5 hover:text-white"><Phone className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />{business.phones[0].display}</a>
           </div>
@@ -139,7 +144,7 @@ export function Header() {
         <div className="container-x flex h-18 items-center justify-between gap-4">
           <Brand />
 
-          <nav aria-label="Main" className="hidden xl:block">
+          <nav aria-label={t('header.mainNav')} className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
               {NAV.map((item) => (
                 <li key={item.to} className="relative" onMouseEnter={() => item.menu && enter(item.menu)} onMouseLeave={() => item.menu && leave()}>
@@ -151,7 +156,7 @@ export function Header() {
                       onClick={() => setOpenMenu(openMenu === item.menu ? null : item.menu)}
                       className={`relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors ${isActive(item) ? 'text-navy-900' : 'text-ink-soft hover:text-navy-900'}`}
                     >
-                      {item.label}
+                      {t(item.label)}
                       <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === item.menu ? 'rotate-180' : ''}`} aria-hidden="true" />
                       {isActive(item) && <ActiveDot />}
                     </button>
@@ -159,7 +164,7 @@ export function Header() {
                     <NavLink to={item.to} end={item.to === '/'} className={({ isActive: a }) => `relative inline-flex rounded-full px-3 py-2 text-sm font-medium transition-colors ${a ? 'text-navy-900' : 'text-ink-soft hover:text-navy-900'}`}>
                       {({ isActive: a }) => (
                         <>
-                          {item.label}
+                          {t(item.label)}
                           {a && <ActiveDot />}
                         </>
                       )}
@@ -185,8 +190,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link to="/contact#enquiry" className="btn btn-primary hidden sm:inline-flex">Enquire now</Link>
-            <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-navy-900 hover:bg-navy-50 xl:hidden" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+            <LanguageSelect />
+            <Link to="/contact#enquiry" className="btn btn-primary hidden sm:inline-flex">{t('header.enquire')}</Link>
+            <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-navy-900 hover:bg-navy-50 xl:hidden" aria-label={t('header.openMenu')} aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
               <Menu className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
@@ -202,12 +208,30 @@ function ActiveDot() {
   return <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500" aria-hidden="true" />
 }
 
+function LanguageSelect() {
+  const { language, setLanguage, t } = useLanguage()
+  return (
+    <select
+      aria-label={t('language.select')}
+      value={language}
+      onChange={(event) => {
+        const selected = languages.find(({ code }) => code === event.currentTarget.value)
+        if (selected) setLanguage(selected.code)
+      }}
+      className="h-10 w-[72px] rounded-full border border-navy-900/10 bg-white px-2 text-xs font-medium text-navy-900 outline-none focus-visible:ring-2 focus-visible:ring-gold-500 sm:w-24"
+    >
+      {languages.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
+    </select>
+  )
+}
+
 function SimpleMenu({ links }: { links: SubLink[] }) {
+  const { t } = useLanguage()
   return (
     <ul className="w-64 rounded-2xl border border-navy-900/10 bg-white p-2 shadow-lift">
       {links.map((l) => (
         <li key={l.to}>
-          <Link to={l.to} className="block rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition hover:bg-navy-50 hover:text-navy-900">{l.label}</Link>
+          <Link to={l.to} className="block rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition hover:bg-navy-50 hover:text-navy-900">{l.labelKey ? t(l.labelKey) : l.label}</Link>
         </li>
       ))}
     </ul>
@@ -215,6 +239,7 @@ function SimpleMenu({ links }: { links: SubLink[] }) {
 }
 
 function LoansMega() {
+  const { t } = useLanguage()
   return (
     <div className="flex w-[760px] overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-lift">
       <ul className="grid flex-1 grid-cols-2 gap-1 p-3">
@@ -234,11 +259,11 @@ function LoansMega() {
       </ul>
       <div className="flex w-56 flex-col justify-between bg-navy-800 p-5 text-white">
         <div>
-          <p className="kicker text-gold-400">Not sure?</p>
-          <p className="mt-3 font-display text-lg leading-snug">Tell us your need. We will match you to the right lender.</p>
+          <p className="kicker text-gold-400">{t('menu.notSure')}</p>
+          <p className="mt-3 font-display text-lg leading-snug">{t('menu.tellNeed')}</p>
         </div>
         <Link to="/loans" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-200">
-          All loan products <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {t('nav.allLoans')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </div>
@@ -246,6 +271,7 @@ function LoansMega() {
 }
 
 function ToolsMega() {
+  const { t } = useLanguage()
   return (
     <div className="w-[620px] rounded-2xl border border-navy-900/10 bg-white p-3 shadow-lift">
       <ul className="grid grid-cols-2 gap-1">
@@ -259,7 +285,7 @@ function ToolsMega() {
         ))}
       </ul>
       <Link to="/tools" className="mt-2 flex items-center justify-between rounded-xl bg-gold-50 px-4 py-3 text-sm font-semibold text-navy-800 hover:bg-gold-200/50">
-        View all financial tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {t('menu.viewAllTools')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </div>
   )
@@ -267,8 +293,9 @@ function ToolsMega() {
 
 function MobileDrawer({ onClose }: { onClose: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null)
+  const { t } = useLanguage()
   return (
-    <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label={t('header.menu')}>
       <m.div className="absolute inset-0 bg-navy-950/50 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <m.div
         className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl"
@@ -279,11 +306,12 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between border-b border-navy-900/10 p-4">
           <Brand />
-          <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full hover:bg-navy-50" aria-label="Close menu">
+          <LanguageSelect />
+          <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full hover:bg-navy-50" aria-label={t('header.closeMenu')}>
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto p-3">
+        <nav aria-label={t('header.mobileNav')} className="flex-1 overflow-y-auto p-3">
           <ul className="space-y-1">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -295,7 +323,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
                       onClick={() => setExpanded(expanded === item.menu ? null : item.menu!)}
                       className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left font-medium text-navy-900 hover:bg-navy-50"
                     >
-                      {item.label}
+                      {t(item.label)}
                       <ChevronDown className={`h-4 w-4 transition-transform ${expanded === item.menu ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
                     <AnimatePresence initial={false}>
@@ -312,7 +340,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
                   </>
                 ) : (
                   <NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => `block rounded-xl px-3 py-3 font-medium ${isActive ? 'bg-navy-50 text-navy-900' : 'text-navy-900 hover:bg-navy-50'}`}>
-                    {item.label}
+                    {t(item.label)}
                   </NavLink>
                 )}
               </li>
@@ -320,8 +348,8 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
           </ul>
         </nav>
         <div className="space-y-2 border-t border-navy-900/10 p-4">
-          <Link to="/contact#enquiry" className="btn btn-primary w-full">Enquire now</Link>
-          <a href={`tel:${business.phones[0].tel}`} className="btn btn-outline w-full"><Phone className="h-4 w-4" aria-hidden="true" />Call {business.phones[0].display}</a>
+          <Link to="/contact#enquiry" className="btn btn-primary w-full">{t('header.enquire')}</Link>
+          <a href={`tel:${business.phones[0].tel}`} className="btn btn-outline w-full"><Phone className="h-4 w-4" aria-hidden="true" />{t('header.call')} {business.phones[0].display}</a>
         </div>
       </m.div>
     </div>

@@ -10,6 +10,7 @@ export function Reveal({ children, delay = 0, className, y = 24, as = 'div' }: {
   return (
     <M
       className={className}
+      data-reveal-item=""
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -60px 0px' }}

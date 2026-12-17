@@ -1,11 +1,13 @@
 import { Phone } from 'lucide-react'
 import { business } from '../config/site'
 import { GENERAL_MESSAGE } from '../services/whatsapp'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { EnquireButton } from './EnquireButton'
 import { Reveal } from './Reveal'
 import { WhatsAppButton } from './WhatsAppButton'
 
 export function CtaBanner({ title = 'Ready to talk about your loan?', text = `Speak with ${business.founder} directly. Call, WhatsApp or send an enquiry and we will get back to you.`, loanType, whatsappMessage = GENERAL_MESSAGE }: { title?: string; text?: string; loanType?: string; whatsappMessage?: string }) {
+  const { t } = useLanguage()
   return (
     <section className="section pt-0">
       <div className="container-x">
@@ -19,7 +21,7 @@ export function CtaBanner({ title = 'Ready to talk about your loan?', text = `Sp
                 <p className="mt-3 text-white/75">{text}</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <EnquireButton loanType={loanType} variant="gold" />
+                <EnquireButton loanType={loanType} label={t('header.enquire')} variant="gold" />
                 <WhatsAppButton message={whatsappMessage} label="WhatsApp" />
                 <a href={`tel:${business.phones[0].tel}`} className="btn btn-ghost-light">
                   <Phone className="h-4 w-4" aria-hidden="true" /> {business.phones[0].display}
