@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/PerumalAssociates.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PerumalAssociates.Api.Tests/PerumalAssociates.Api.Tests.csproj" />
+  </Folder>
+</Solution>
