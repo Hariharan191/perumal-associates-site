@@ -139,28 +139,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DREAM HOME STORY */}
-      <section className="section bg-paper">
-        <div className="container-x">
-          <SectionHeading center kicker={t('home.videoKicker')} title={t('home.videoTitle')} intro={t('home.videoIntro')} />
-          <Reveal className="mx-auto max-w-5xl">
-            <div className="overflow-hidden rounded-3xl bg-navy-950 shadow-lift ring-1 ring-navy-900/10">
-              <video
-                className="block h-auto w-full"
-                controls
-                playsInline
-                preload="metadata"
-                poster={house}
-                aria-label={t('home.videoLabel')}
-              >
-                <source src="/videos/dream-home-loan-story.mp4" type="video/mp4" />
-                {t('home.videoUnsupported')}
-              </video>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* STATS */}
       <section className="bg-white">
         <div className="container-x grid grid-cols-2 gap-px overflow-hidden rounded-b-3xl bg-navy-900/10 lg:grid-cols-4">
