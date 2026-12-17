@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 132" fill="none">
+  <style>
+    .draw{stroke-dasharray:320;animation:draw 1s ease-out both}
+    .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+    .flow{animation:flow .8s ease-out both,float 3s ease-in-out 2s infinite alternate}
+    @keyframes draw{from{stroke-dashoffset:320}}
+    @keyframes pop{from{opacity:0;transform:scale(.4)}}
+    @keyframes flow{from{opacity:0;transform:translateX(-40px)}}
+    @keyframes float{to{transform:translateY(2px)}}
+    @media(prefers-reduced-motion:reduce){.draw,.pop,.flow{animation:none}}
+  </style>
+  <path class="draw" d="M8 62 70 12l62 50" stroke="#1F8A3B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="draw" d="M100 37V18h12v29" stroke="#1F8A3B" stroke-width="6" stroke-linejoin="round"/>
+  <path class="draw" d="M22 54v50m96-50v50" stroke="#1F8A3B" stroke-width="7" stroke-linecap="round"/>
+  <circle class="draw" cx="70" cy="72" r="25" stroke="#D7262E" stroke-width="3.5" transform="rotate(-90 70 72)"/>
+  <text class="pop" x="70" y="85" dx="-1" text-anchor="middle" fill="#D7262E" font-family="Georgia,'Times New Roman',serif" font-size="36" font-style="italic" font-weight="700">PA</text>
+  <path class="draw" d="M58 91c7-2 17-2 24 0" stroke="#1F8A3B" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="flow" d="M10 108c28-12 48 12 78 0 16-7 30-6 42-2v8c-12-4-26-4-42 2-30 12-50-10-78 2z" fill="#D7262E"/>
+  <path class="flow" d="M10 122c28-10 48 10 78 0 16-6 30-5 42-2v5c-12-3-26-3-42 2-30 9-50-9-78 1z" fill="#1F8A3B"/>
+</svg>

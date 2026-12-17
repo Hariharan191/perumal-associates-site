@@ -9,6 +9,7 @@ import { calculators } from '../calculators/registry'
 import { ArticleCard, CalculatorCard, LoanCard } from '../components/Cards'
 import { CountUp } from '../components/CountUp'
 import { CtaBanner } from '../components/CtaBanner'
+import { FinanceMotion } from '../components/FinanceMotion'
 import { FaqAccordion } from '../components/FaqAccordion'
 import { JourneyIllustrations } from '../components/JourneyIllustrations'
 import { ProcessTimeline } from '../components/ProcessTimeline'
@@ -69,7 +70,8 @@ export default function Home() {
         <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="absolute -top-32 right-0 h-[28rem] w-[28rem] rounded-full bg-gold-500/15 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-40 -left-20 h-[26rem] w-[26rem] rounded-full bg-navy-600/50 blur-3xl" aria-hidden="true" />
-        <div className="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
+        <FinanceMotion />
+        <div className="container-x relative z-10 grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:py-28">
           <m.div data-reveal-item="" className="lg:col-span-7" initial={reduce ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/80">
               <MapPin className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" /> {t('home.badge')}

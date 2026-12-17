@@ -11,7 +11,7 @@ export type Language = (typeof languages)[number]['code']
 const en = {
   'language.select': 'Select language',
   'brand.home': '{business} – home',
-  'brand.tagline': 'A unit of home loans',
+  'brand.tagline': 'Loan & finance consultants',
   'header.skip': 'Skip to content',
   'header.authorised': 'Authorised DSA for {bank}',
   'header.hours': 'Mon – Sat, 9:30 AM – 7:00 PM',
@@ -146,7 +146,7 @@ type Messages = Record<MessageKey, string>
 const ta: Messages = {
   'language.select': 'மொழியைத் தேர்ந்தெடுக்கவும்',
   'brand.home': '{business} – முகப்பு',
-  'brand.tagline': 'வீட்டுக் கடன் சேவை நிறுவனம்',
+  'brand.tagline': 'கடன் மற்றும் நிதி ஆலோசகர்கள்',
   'header.skip': 'உள்ளடக்கத்திற்குச் செல்லவும்',
   'header.authorised': '{bank}-க்கான அங்கீகரிக்கப்பட்ட DSA',
   'header.hours': 'திங்கள் – சனி, காலை 9:30 – மாலை 7:00',
@@ -278,7 +278,7 @@ const ta: Messages = {
 const hi: Messages = {
   'language.select': 'भाषा चुनें',
   'brand.home': '{business} – होम',
-  'brand.tagline': 'होम लोन सेवा इकाई',
+  'brand.tagline': 'ऋण एवं वित्त सलाहकार',
   'header.skip': 'मुख्य सामग्री पर जाएँ',
   'header.authorised': '{bank} के अधिकृत DSA',
   'header.hours': 'सोम – शनि, सुबह 9:30 – शाम 7:00',
@@ -410,7 +410,7 @@ const hi: Messages = {
 const kn: Messages = {
   'language.select': 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
   'brand.home': '{business} – ಮುಖಪುಟ',
-  'brand.tagline': 'ಗೃಹ ಸಾಲ ಸೇವಾ ಘಟಕ',
+  'brand.tagline': 'ಸಾಲ ಮತ್ತು ಹಣಕಾಸು ಸಲಹೆಗಾರರು',
   'header.skip': 'ವಿಷಯಕ್ಕೆ ತೆರಳಿ',
   'header.authorised': '{bank}ಗೆ ಅಧಿಕೃತ DSA',
   'header.hours': 'ಸೋಮ – ಶನಿ, ಬೆಳಿಗ್ಗೆ 9:30 – ಸಂಜೆ 7:00',
@@ -542,7 +542,7 @@ const kn: Messages = {
 const te: Messages = {
   'language.select': 'భాషను ఎంచుకోండి',
   'brand.home': '{business} – హోమ్',
-  'brand.tagline': 'గృహ రుణ సేవా విభాగం',
+  'brand.tagline': 'రుణ మరియు ఆర్థిక సలహాదారులు',
   'header.skip': 'విషయానికి వెళ్లండి',
   'header.authorised': '{bank} కోసం అధీకృత DSA',
   'header.hours': 'సోమ – శని, ఉదయం 9:30 – సాయంత్రం 7:00',

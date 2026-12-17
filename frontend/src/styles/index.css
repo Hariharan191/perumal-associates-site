@@ -1,31 +1,36 @@
 @import 'tailwindcss';
 
-/* Brand palette carried over from the original site's "Classic" theme */
+/* Vibrant indigo, amber and mint palette for the loan brand. */
 @theme {
-  --color-navy-950: #061220;
-  --color-navy-900: #081826;
-  --color-navy-800: #0f2c47;
-  --color-navy-700: #173d61;
-  --color-navy-600: #22507c;
-  --color-navy-100: #e4ecf4;
-  --color-navy-50: #f1f5f9;
-  --color-gold-600: #9c7a3c;
-  --color-gold-500: #b4924f;
-  --color-gold-400: #c9a55e;
-  --color-gold-200: #e9dbbd;
-  --color-gold-50: #faf5ea;
-  --color-maroon-700: #6e1f2a;
-  --color-paper: #f7f5f1;
-  --color-paper-soft: #ece8df;
-  --color-ink: #1b1e24;
-  --color-ink-soft: #565f6b;
+  --color-navy-950: #0b102f;
+  --color-navy-900: #172554;
+  --color-navy-800: #1e40af;
+  --color-navy-700: #2563eb;
+  --color-navy-600: #3b82f6;
+  --color-navy-100: #dbeafe;
+  --color-navy-50: #eff6ff;
+  --color-gold-600: #b45309;
+  --color-gold-500: #f59e0b;
+  --color-gold-400: #fbbf24;
+  --color-gold-200: #fde68a;
+  --color-gold-50: #fffbeb;
+  --color-mint-600: #0f766e;
+  --color-mint-500: #14b8a6;
+  --color-mint-400: #2dd4bf;
+  --color-mint-100: #ccfbf1;
+  --color-mint-50: #f0fdfa;
+  --color-maroon-700: #be123c;
+  --color-paper: #f8fafc;
+  --color-paper-soft: #e2e8f0;
+  --color-ink: #111827;
+  --color-ink-soft: #475569;
   --color-whatsapp: #25d366;
 
   --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Roboto Slab', Rockwell, Georgia, serif;
 
-  --shadow-card: 0 1px 2px rgb(8 24 38 / 0.04), 0 8px 24px -8px rgb(8 24 38 / 0.10);
-  --shadow-lift: 0 2px 4px rgb(8 24 38 / 0.05), 0 20px 40px -12px rgb(8 24 38 / 0.22);
+  --shadow-card: 0 1px 2px rgb(23 37 84 / 0.04), 0 8px 24px -8px rgb(23 37 84 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(23 37 84 / 0.05), 0 20px 40px -12px rgb(23 37 84 / 0.22);
 }
 
 @layer base {

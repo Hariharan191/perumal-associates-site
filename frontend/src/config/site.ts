@@ -15,7 +15,7 @@ function str(value: string | undefined, fallback = ''): string {
 
 export const business = {
   name: 'Perumal Associates',
-  tagline: 'A unit of Home Loans',
+  tagline: 'Loan & Finance Consultants',
   founder: 'Dr. R. Perumal Samy',
   founderTitle: 'Founder, Perumal Associates',
   dsaOf: 'Thawa Financial Service Pvt Ltd',

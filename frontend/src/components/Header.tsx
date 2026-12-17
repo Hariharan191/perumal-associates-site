@@ -2,7 +2,6 @@ import { AnimatePresence, m } from 'framer-motion'
 import { ArrowRight, Calculator, ChevronDown, Clock, Mail, Menu, Phone, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import logo from '../assets/images/logo.webp'
 import { calculators } from '../calculators/registry'
 import { business } from '../config/site'
 import { ARTICLE_CATEGORIES } from '../data/articles'
@@ -68,11 +67,16 @@ export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label={t('brand.home', { business: business.name })}>
       <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-navy-900/10">
-        <img src={logo} alt="" width={40} height={46} className="h-full w-auto object-contain" />
+        <img src="/brand-mark.svg" alt="" width={40} height={46} className="h-full w-auto object-contain" />
       </span>
       <span className="leading-tight">
-        <span className={`block font-display text-lg font-semibold ${light ? 'text-white' : 'text-navy-900'}`}>{business.name}</span>
-        <span className={`block text-[11px] font-medium tracking-[0.14em] uppercase ${light ? 'text-gold-400' : 'text-gold-600'}`}>{t('brand.tagline')}</span>
+        <span className={`block font-display text-base font-extrabold uppercase ${light ? 'text-white' : 'text-[#1F8A3B]'}`}>Perumal</span>
+        <span className={`flex items-center gap-1 text-[8px] font-bold tracking-[0.12em] uppercase ${light ? 'text-rose-200' : 'text-[#C21F27]'}`}>
+          <span className={`h-px w-2.5 ${light ? 'bg-rose-200' : 'bg-[#D7262E]'}`} />
+          Associates
+          <span className={`h-px w-2.5 ${light ? 'bg-rose-200' : 'bg-[#D7262E]'}`} />
+        </span>
+        <span className={`block whitespace-nowrap text-[6px] font-medium uppercase sm:text-[7px] sm:tracking-[0.06em] ${light ? 'text-white/70' : 'text-ink-soft'}`}>{t('brand.tagline')}</span>
       </span>
     </Link>
   )
